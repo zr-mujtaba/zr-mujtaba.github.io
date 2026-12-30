@@ -3,30 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Uzair | AI tools that save you time</title>
+  <title>Uzair Mujtaba | AI tools that save you time</title>
+  <meta name="description" content="I'm Uzair Mujtaba. I build AI tools that take repeated, boring work off your hands.">
   <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      background: #F9FAFB;
-      color: #111827;
-      font-family: Inter, Arial, sans-serif;
-      line-height: 1.5;
-    }
-    main { max-width: 640px; margin: 0 auto; padding: 24px; }
-    h1 { color: #2563EB; font-size: 40px; line-height: 1.2; margin: 0 0 16px; }
-    p { font-size: 20px; margin: 0 0 12px; }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <header class="wrap top">
+    <a class="name" href="#home">Uzair Mujtaba</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#next">Next</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
   <main>
-    <h1>Hi, I'm Uzair Mujtaba.</h1>
-    <p>I build AI tools that take repeated, boring work off your hands.</p>
-    <p>My portfolio is coming soon.</p>
+    <section id="home" class="wrap hero">
+      <div>
+        <h1>I build AI tools that take repeated, boring work off your hands.</h1>
+        <p>I'm Uzair, a BS Computer Science student from Pakistan. I built an AI exam proctoring system with my team, and I'm now working on data and machine learning in the FlyRank AI internship.</p>
+        <p class="actions">
+          <a class="button" href="https://cal.com/uzair-mujtaba/15-minute-intro-call">Book a call</a>
+          <a href="#work">See my work</a>
+        </p>
+      </div>
+      <img src="photo.jpg" width="720" height="900" alt="Portrait of Uzair Mujtaba">
+    </section>
+
+    <section id="work" class="wrap">
+      <h2>Work</h2>
+
+      <article>
+        <h3>AI Exam Proctoring System</h3>
+        <p>In online exams, a teacher can't watch every student's screen and camera at once. We built a system that watches for them and reports what it saw.</p>
+        <div class="shots">
+          <figure>
+            <img src="exam-phone.jpg" width="900" height="594" loading="lazy" alt="Exam page with an alert that says a mobile phone was detected">
+            <figcaption>It spots a phone on camera.</figcaption>
+          </figure>
+          <figure>
+            <img src="exam-looking.jpg" width="900" height="592" loading="lazy" alt="Exam page with an alert that says the student is looking left for too long">
+            <figcaption>It notices when someone looks away for too long.</figcaption>
+          </figure>
+        </div>
+        <p><strong>What I did:</strong> This was a team project for a university course. I mainly worked on the camera checks, the screen and sound checks, the Python backend and the AI part that writes questions and helps grade answers. I also helped with the frontend, model training and testing.</p>
+        <p><strong>What came of it:</strong> We tested it, and it worked. The teacher gets a report with pictures of what was flagged, so nobody has to watch every exam live.</p>
+      </article>
+
+      <article>
+        <h3>Finding pages that lose clicks</h3>
+        <p>Some web pages rank high on Google but still get few clicks. A content team doesn't know which ones to fix first. In my FlyRank internship, I made a ranked list for them.</p>
+        <div class="bars">
+          <p>Pages that still had low clicks a month later, out of 50</p>
+          <div class="bar mine" style="width: 88%">My top 50 picks: 44</div>
+          <div class="bar" style="width: 34%">Random: 17</div>
+        </div>
+        <p><strong>What I did:</strong> I compared 7,902 pages with other pages at a similar Google position and ranked them by the clicks they were missing.</p>
+        <p><strong>What came of it:</strong> I also tried three machine learning models. None of them clearly beat my simple score, so I kept the simple one.</p>
+        <p><a href="https://github.com/zr-mujtaba/FlyRank-AI_ML-Internship">See the code on GitHub</a></p>
+      </article>
+    </section>
+
+    <section id="next" class="wrap">
+      <h2>What I'm building next</h2>
+      <p><strong>Job Scout:</strong> An AI agent that reads a job post, checks it against my real projects and tells me if I should apply. It's my internship capstone, and I'll write about it here.</p>
+    </section>
+
+    <section id="contact" class="wrap">
+      <h2>Got work that eats your time every week?</h2>
+      <p>Tell me about it. I'll tell you honestly if a tool can do it for you.</p>
+      <p class="actions">
+        <a class="button" href="https://cal.com/uzair-mujtaba/15-minute-intro-call">Book a call</a>
+        <a href="https://www.linkedin.com/in/uzair-mujtaba-932771406">LinkedIn</a>
+        <a href="https://github.com/zr-mujtaba">GitHub</a>
+        <a href="cv.pdf">CV (PDF)</a>
+      </p>
+    </section>
   </main>
+
+  <footer class="wrap">
+    <p>Uzair Mujtaba, 2026. Built with plain HTML and CSS.</p>
+  </footer>
+
 </body>
 </html>
