@@ -6,139 +6,207 @@
   <title>Uzair Mujtaba | AI tools that save you time</title>
   <meta name="description" content="I'm Uzair Mujtaba. I build AI tools that take repeated, boring work off your hands.">
   <link rel="icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=4">
+  <!-- Animations only start if JavaScript works, so the page is never empty -->
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
-  <header class="wrap top">
-    <a class="name" href="#home">Uzair Mujtaba</a>
-    <nav>
-      <a href="#work">Work</a>
-      <a href="#next">Next</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <!-- All icons, used below with <use href="#..."> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="i-calendar"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></g>
+      <g id="i-down"><path d="M12 5v14M6 13l6 6 6-6"/></g>
+      <g id="i-out"><path d="M8 16 17 7M9 7h8v8"/></g>
+      <g id="i-file"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5"/></g>
+      <g id="i-check"><path d="m5 12.5 4.5 4.5L19 7.5"/></g>
+      <g id="i-send"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></g>
+      <g id="i-alert"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></g>
+      <g id="i-zoom"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M10.5 8v5M8 10.5h5"/></g>
+      <g id="i-close"><path d="M6 6l12 12M18 6 6 18"/></g>
+      <g id="i-linkedin"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v6M8 7.4v.1M12 17v-6M12 13.5c0-3.4 4.5-3.4 4.5 0V17"/></g>
+      <g id="i-github" stroke="none" fill="currentColor"><path transform="translate(2 2) scale(1.25)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></g>
+    </defs>
+  </svg>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="#home"><img src="favicon.png" width="32" height="32" alt=""><span>Uzair Mujtaba</span></a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#next">Next</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
   <main>
     <section id="home" class="wrap hero">
-      <div>
+      <div class="hero-text">
         <h1>I build AI tools that take repeated, boring work off your hands.</h1>
         <p>I'm Uzair, a BS Computer Science student from Pakistan. I built an AI exam proctoring system with my team, and I'm now working on data and machine learning in the FlyRank AI internship.</p>
-        <p class="actions">
-          <a class="button" href="https://cal.com/uzair-mujtaba/15-minute-intro-call">Book a call</a>
-          <a href="#work">See my work</a>
-        </p>
+        <div class="actions">
+          <a class="button primary" href="https://cal.com/uzair-mujtaba/15-minute-intro-call" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg>Book a call</a>
+          <a class="button" href="#work">See my work<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
+        </div>
       </div>
-      <img src="photo.jpg" width="720" height="900" alt="Portrait of Uzair Mujtaba">
+
+      <div class="stage">
+        <div class="panel"></div>
+        <svg class="shape amber" viewBox="0 0 200 200" aria-hidden="true"><path d="M150 32c31 20 42 66 25 100-17 33-62 54-97 43-35-10-60-53-52-89C34 50 117 11 150 32z"/></svg>
+        <svg class="shape small" viewBox="0 0 200 200" aria-hidden="true"><path d="M140 28c34 15 53 60 40 94-12 34-57 57-93 48-37-9-65-49-59-86C34 47 105 13 140 28z"/></svg>
+        <img class="portrait" src="uzair.webp" width="760" height="1096" alt="Portrait of Uzair Mujtaba">
+        <!-- The jobs my own tools do. They tick themselves off. -->
+        <div class="tasks">
+          <p>Off your hands</p>
+          <ul>
+            <li><span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span><span>Watch every exam camera</span></li>
+            <li><span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span><span>Find pages that lose clicks</span></li>
+            <li><span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span><span>Read long job posts</span></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section id="work" class="wrap">
       <h2>Work</h2>
 
-      <article>
-        <h3>AI Exam Proctoring System</h3>
-        <p>In online exams, a teacher can't watch every student's screen and camera at once. We built a system that watches for them and reports what it saw.</p>
+      <article class="card reveal">
         <div class="shots">
           <figure>
-            <img src="exam-phone.jpg" width="900" height="594" loading="lazy" alt="Exam page with an alert that says a mobile phone was detected">
-            <figcaption>It spots a phone on camera.</figcaption>
+            <a class="shot" href="exam-phone.jpg">
+              <img src="exam-phone.jpg" width="900" height="594" loading="lazy" alt="Exam page with an alert that says a mobile phone was detected">
+              <span class="zoom"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg>Zoom</span>
+            </a>
+            <figcaption>It spots a phone on camera. The alert says "Fine-tuned AI detected: mobile_phone".</figcaption>
           </figure>
           <figure>
-            <img src="exam-looking.jpg" width="900" height="592" loading="lazy" alt="Exam page with an alert that says the student is looking left for too long">
-            <figcaption>It notices when someone looks away for too long.</figcaption>
+            <a class="shot" href="exam-looking.jpg">
+              <img src="exam-looking.jpg" width="900" height="592" loading="lazy" alt="Exam page with an alert that says the student is looking left for too long">
+              <span class="zoom"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg>Zoom</span>
+            </a>
+            <figcaption>It notices when someone looks away. The alert says "Looking left for too long".</figcaption>
           </figure>
         </div>
-        <p><strong>What I did:</strong> This was a team project for a university course. I mainly worked on the camera checks, the screen and sound checks, the Python backend and the AI part that writes questions and helps grade answers. I also helped with the frontend, model training and testing.</p>
-        <p><strong>What came of it:</strong> We tested it, and it worked. The teacher gets a report with pictures of what was flagged, so nobody has to watch every exam live.</p>
+        <h3>AI Exam Proctoring System</h3>
+        <p>In online exams, a teacher can't watch every student's screen and camera at once. We built a system that watches for them and reports what it saw.</p>
+        <div class="facts">
+          <div>
+            <h4>What I did</h4>
+            <p>This was a team project for a university course. I mainly worked on the camera checks, the screen and sound checks, the Python backend and the AI part that writes questions and helps grade answers. I also helped with the frontend, model training and testing.</p>
+          </div>
+          <div>
+            <h4>What came of it</h4>
+            <p>We tested it, and it worked. The teacher gets a report with pictures of what was flagged, so nobody has to watch every exam live.</p>
+          </div>
+        </div>
       </article>
 
-      <article>
-        <h3>Finding pages that lose clicks</h3>
-        <p>Some web pages rank high on Google but still get few clicks. A content team doesn't know which ones to fix first. In my FlyRank internship, I made a ranked list for them.</p>
-        <div class="bars">
-          <p>Pages that still had low clicks a month later, out of 50</p>
-          <div class="bar mine" style="width: 88%">My top 50 picks: 44</div>
-          <div class="bar" style="width: 34%">Random: 17</div>
+      <article class="card split reveal">
+        <div>
+          <h3>Finding pages that lose clicks</h3>
+          <p>Some web pages rank high on Google but still get few clicks. A content team doesn't know which ones to fix first. In my FlyRank internship, I made a ranked list for them.</p>
+          <h4>What I did</h4>
+          <p>I compared 7,902 pages with other pages at a similar Google position and ranked them by the clicks they were missing.</p>
+          <h4>What came of it</h4>
+          <p>I also tried three machine learning models. None of them clearly beat my simple score, so I kept the simple one.</p>
+          <a class="button" href="https://github.com/zr-mujtaba/FlyRank-AI_ML-Internship" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>See the code<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a>
         </div>
-        <p><strong>What I did:</strong> I compared 7,902 pages with other pages at a similar Google position and ranked them by the clicks they were missing.</p>
-        <p><strong>What came of it:</strong> I also tried three machine learning models. None of them clearly beat my simple score, so I kept the simple one.</p>
-        <p><a href="https://github.com/zr-mujtaba/FlyRank-AI_ML-Internship">See the code on GitHub</a></p>
+        <!-- 50 dots each: Blue means the page still had low clicks a month later -->
+        <div class="chart">
+          <p class="chart-title">Pages that still had low clicks a month later</p>
+          <div class="group">
+            <p><strong>44 of 50</strong> My picks</p>
+            <div class="dots" data-on="44" role="img" aria-label="44 of 50 dots are filled"></div>
+          </div>
+          <div class="group">
+            <p><strong>17 of 50</strong> Random picks</p>
+            <div class="dots" data-on="17" role="img" aria-label="17 of 50 dots are filled"></div>
+          </div>
+        </div>
       </article>
     </section>
 
     <section id="next" class="wrap">
       <h2>What I'm building next</h2>
-      <p><strong>Job Scout:</strong> An AI agent that reads a job post, checks it against my real projects and tells me if I should apply. It's my internship capstone, and I'll write about it here.</p>
+      <div class="card dark reveal">
+        <div>
+          <h3>Job Scout</h3>
+          <p>An AI agent that reads a job post, checks it against my real projects and tells me if I should apply. It's my internship capstone, and I'll write about it here.</p>
+        </div>
+        <ol class="flow">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg>Read the job post</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg>Check my real projects</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Apply, maybe or skip</li>
+        </ol>
+      </div>
     </section>
 
-    <section id="contact" class="wrap">
-      <h2>Got work that eats your time every week?</h2>
-      <p>Tell me about it. I'll tell you honestly if a tool can do it for you.</p>
+    <section id="contact" class="wrap contact">
+      <div>
+        <h2>Got work that eats your time every week?</h2>
+        <p>Tell me about it. I'll tell you honestly if a tool can do it for you.</p>
+        <ul class="links">
+          <li><a href="https://cal.com/uzair-mujtaba/15-minute-intro-call" target="_blank" rel="noopener"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span><span><strong>Book a call</strong>15 minutes</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/uzair-mujtaba-932771406" target="_blank" rel="noopener"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-linkedin"/></svg></span><span><strong>LinkedIn</strong>Connect with me</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+          <li><a href="https://github.com/zr-mujtaba" target="_blank" rel="noopener"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg></span><span><strong>GitHub</strong>See my code</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+          <li><a href="cv.pdf" target="_blank" rel="noopener"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span><span><strong>CV</strong>Open the PDF</span><svg class="icon go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+        </ul>
+      </div>
 
-      <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
-        <!-- This key only tells Web3Forms which inbox to use. It is safe to be public. -->
-        <input type="hidden" name="access_key" value="3298772b-bff8-40cb-952f-4d52805b2165">
-        <input type="hidden" name="subject" value="New message from my portfolio">
-        <!-- Hidden trap: Real people never see this box, but spam bots tick it. -->
-        <input type="checkbox" name="botcheck" class="trap" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="card form-card">
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <!-- This key only tells Web3Forms which inbox to use. It is safe to be public. -->
+          <input type="hidden" name="access_key" value="3298772b-bff8-40cb-952f-4d52805b2165">
+          <input type="hidden" name="subject" value="New message from my portfolio">
+          <!-- Hidden trap: Real people never see this box, but spam bots tick it. -->
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-        <label for="name">Your name</label>
-        <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="name-error">
+            <p class="error" id="name-error"></p>
+          </div>
+          <div class="field">
+            <label for="email">Your email</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="email-error">
+            <p class="error" id="email-error"></p>
+          </div>
+          <div class="field">
+            <label for="message">What work takes up your time?</label>
+            <textarea id="message" name="message" rows="5" maxlength="3000" required aria-describedby="message-error"></textarea>
+            <p class="error" id="message-error"></p>
+          </div>
 
-        <label for="email">Your email</label>
-        <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
+          <div class="failed" id="failed" role="alert" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg>
+            <p><strong>Your message didn't send.</strong> Your text is still here. Please try again, or <a href="https://www.linkedin.com/in/uzair-mujtaba-932771406" target="_blank" rel="noopener">message me on LinkedIn</a>.</p>
+          </div>
 
-        <label for="message">What work takes up your time?</label>
-        <textarea id="message" name="message" rows="5" maxlength="3000" required></textarea>
+          <button class="button primary wide" type="submit"><span class="spinner"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-send"/></svg><span class="label">Send message</span></button>
+        </form>
 
-        <button class="button" type="submit">Send message</button>
-        <p id="form-status" role="status"></p>
-        <p class="small">Your message comes to my email through Web3Forms. I only use it to reply to you.</p>
-      </form>
-
-      <p class="actions">
-        <a href="https://cal.com/uzair-mujtaba/15-minute-intro-call">Book a call</a>
-        <a href="https://www.linkedin.com/in/uzair-mujtaba-932771406">LinkedIn</a>
-        <a href="https://github.com/zr-mujtaba">GitHub</a>
-        <a href="cv.pdf">CV (PDF)</a>
-      </p>
+        <!-- Replaces the form after a message is sent -->
+        <div class="sent" id="sent" tabindex="-1" role="status" hidden>
+          <svg class="sent-icon" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44"/><path d="m30 49 13 13 24-27"/></svg>
+          <h3>Message sent</h3>
+          <p id="sent-text"></p>
+          <button class="button" type="button" id="again">Send another message</button>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="wrap">
-    <p>Uzair Mujtaba, 2026. Built with plain HTML, CSS and a little JavaScript.</p>
-  </footer>
+  <!-- Shows a project picture in full size -->
+  <dialog id="viewer" aria-label="Project picture">
+    <button class="close" type="button" aria-label="Close picture"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="viewer-scroll"><img src="data:," alt=""></div>
+    <p></p>
+  </dialog>
 
-  <script>
-    // Sends the form without leaving the page
-    const form = document.getElementById("contact-form");
-    const statusText = document.getElementById("form-status");
-    const button = form.querySelector("button");
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();            // Stop the normal page reload
-      button.disabled = true;
-      statusText.textContent = "Sending...";
-
-      try {
-        const response = await fetch(form.action, {
-          method: "POST",
-          headers: { Accept: "application/json" },
-          body: new FormData(form),      // Everything the visitor typed
-        });
-        const result = await response.json();
-        if (!response.ok || !result.success) throw new Error(result.message);
-        statusText.textContent = "Thanks! Your message was sent. I'll reply by email.";
-        form.reset();
-      } catch (error) {
-        // The text stays in the form, so nothing is lost
-        console.error(error);
-        statusText.textContent = "Sorry, that didn't send. Please try again, or message me on LinkedIn.";
-      }
-      button.disabled = false;
-    });
-  </script>
-
+  <script src="script.js?v=4"></script>
 </body>
 </html>
