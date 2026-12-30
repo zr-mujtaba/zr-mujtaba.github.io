@@ -4,12 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Uzair Mujtaba | AI tools that save you time</title>
-  <meta name="description" content="I'm Uzair Mujtaba. I build AI tools that take repeated, boring work off your hands.">
+  <meta name="description" content="I'm Uzair Mujtaba, a Computer Science student from Pakistan. I build AI tools that take repeated, boring work off your hands. See my projects, or book a 15-minute call.">
+  <link rel="canonical" href="https://zr-mujtaba.github.io/">
+
+  <!-- The preview people see when this link is shared on LinkedIn, WhatsApp and others -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zr-mujtaba.github.io/">
+  <meta property="og:site_name" content="Uzair Mujtaba">
+  <meta property="og:title" content="Uzair Mujtaba | AI tools that save you time">
+  <meta property="og:description" content="I build AI tools that take repeated, boring work off your hands. See my projects, or book a 15-minute call.">
+  <meta property="og:image" content="https://zr-mujtaba.github.io/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Uzair Mujtaba. I build AI tools that take repeated, boring work off your hands.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Tells Google who this site is about -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Uzair Mujtaba",
+    "url": "https://zr-mujtaba.github.io/",
+    "image": "https://zr-mujtaba.github.io/share.jpg",
+    "sameAs": ["https://www.linkedin.com/in/uzair-mujtaba-932771406", "https://github.com/zr-mujtaba"]
+  }
+  </script>
   <link rel="icon" href="favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=6">
   <!-- Animations only start if JavaScript works, so the page is never empty -->
   <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -56,7 +81,7 @@
         </div>
         <div class="person">
           <svg class="shape" viewBox="0 0 200 200" aria-hidden="true"><path d="M150 32c31 20 42 66 25 100-17 33-62 54-97 43-35-10-60-53-52-89C34 50 117 11 150 32z"/></svg>
-          <img src="uzair.webp" width="760" height="1098" alt="Portrait of Uzair Mujtaba">
+          <img src="uzair.webp" width="760" height="1098" fetchpriority="high" alt="Portrait of Uzair Mujtaba">
           <!-- A picture of what my exam tool does: Find the face, then check where it looks -->
           <div class="detect" aria-hidden="true">
             <i></i><i></i><i></i><i></i>
@@ -247,11 +272,12 @@
             <label for="message">What work takes up your time?</label>
             <textarea id="message" name="message" rows="5" maxlength="3000" required aria-describedby="message-error"></textarea>
             <p class="error" id="message-error"></p>
+            <p class="hint" id="message-hint" role="status" hidden>That's the limit of 3,000 letters. You can tell me the rest later.</p>
           </div>
 
           <div class="failed" id="failed" role="alert" hidden>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg>
-            <p><strong>Your message didn't send.</strong> Your text is still here. Please try again, or <a href="https://www.linkedin.com/in/uzair-mujtaba-932771406" target="_blank" rel="noopener">message me on LinkedIn</a>.</p>
+            <p><strong id="failed-title">Your message didn't send.</strong> Your text is still here. Please try again, or <a href="https://www.linkedin.com/in/uzair-mujtaba-932771406" target="_blank" rel="noopener">message me on LinkedIn</a>.</p>
           </div>
 
           <button class="button primary wide" type="submit"><span class="spinner"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-send"/></svg><span class="label">Send message</span></button>
@@ -275,6 +301,7 @@
     <p></p>
   </dialog>
 
-  <script src="script.js?v=5"></script>
+  <!-- If this file does not load, show the whole page without animations -->
+  <script src="script.js?v=6" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

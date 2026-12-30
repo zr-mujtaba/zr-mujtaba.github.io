@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zr-mujtaba.github.io/sitemap.xml

@@ -101,7 +101,8 @@ function check(box) {
   let text = "";
   if (!box.value.trim()) {
     text = { name: "Please add your name.", email: "Please add your email, so I can reply.", message: "Please write a short message." }[box.name];
-  } else if (box.validity.typeMismatch) {
+  } else if (box.type === "email" && (box.validity.typeMismatch || !/\.[^.\s]{2,}$/.test(box.value.trim()))) {
+    // The browser alone accepts "name@gmail", so I also ask for an ending like .com
     text = "This email doesn't look right. Example: name@gmail.com";
   }
   $("#" + box.name + "-error").textContent = text;
@@ -114,8 +115,15 @@ boxes.forEach((box) => box.addEventListener("input", () => {
   if (box.getAttribute("aria-invalid") === "true") check(box);
 }));
 
+// Long texts are cut at the limit, so say it instead of cutting silently
+const message = form.elements.message;
+message.addEventListener("input", () => {
+  $("#message-hint").hidden = message.value.length < message.maxLength;
+});
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault(); // Stop the normal page reload
+  if (button.disabled) return; // Already sending
   const wrong = boxes.filter((box) => !check(box));
   if (wrong.length) return wrong[0].focus();
 
@@ -129,18 +137,22 @@ form.addEventListener("submit", async (event) => {
       method: "POST",
       headers: { Accept: "application/json" },
       body: new FormData(form), // Everything the visitor typed
+      signal: AbortSignal.timeout(15000), // Don't wait forever for an answer
     });
     const result = await response.json();
     if (!response.ok || !result.success) throw new Error(result.message);
 
     $("#sent-text").textContent = "Thanks, " + form.elements.name.value.trim() + "! I'll reply to " + form.elements.email.value.trim() + ".";
     form.reset();
+    $("#message-hint").hidden = true;
     form.hidden = true;
     sent.hidden = false;
     sent.focus({ preventScroll: true });
     sent.scrollIntoView({ block: "center" });
   } catch (error) {
     console.error(error); // The text stays in the form, so nothing is lost
+    // After a timeout nobody knows if it arrived, so don't claim that it failed
+    $("#failed-title").textContent = error.name === "TimeoutError" ? "I couldn't confirm that your message arrived." : "Your message didn't send.";
     failed.hidden = false;
   }
 
