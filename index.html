@@ -75,8 +75,30 @@
     <section id="contact" class="wrap">
       <h2>Got work that eats your time every week?</h2>
       <p>Tell me about it. I'll tell you honestly if a tool can do it for you.</p>
+
+      <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <!-- This key only tells Web3Forms which inbox to use. It is safe to be public. -->
+        <input type="hidden" name="access_key" value="3298772b-bff8-40cb-952f-4d52805b2165">
+        <input type="hidden" name="subject" value="New message from my portfolio">
+        <!-- Hidden trap: Real people never see this box, but spam bots tick it. -->
+        <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+
+        <label for="email">Your email</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
+
+        <label for="message">What work takes up your time?</label>
+        <textarea id="message" name="message" rows="5" maxlength="3000" required></textarea>
+
+        <button class="button" type="submit">Send message</button>
+        <p id="form-status" role="status"></p>
+        <p class="small">Your message comes to my email through Web3Forms. I only use it to reply to you.</p>
+      </form>
+
       <p class="actions">
-        <a class="button" href="https://cal.com/uzair-mujtaba/15-minute-intro-call">Book a call</a>
+        <a href="https://cal.com/uzair-mujtaba/15-minute-intro-call">Book a call</a>
         <a href="https://www.linkedin.com/in/uzair-mujtaba-932771406">LinkedIn</a>
         <a href="https://github.com/zr-mujtaba">GitHub</a>
         <a href="cv.pdf">CV (PDF)</a>
@@ -85,8 +107,38 @@
   </main>
 
   <footer class="wrap">
-    <p>Uzair Mujtaba, 2026. Built with plain HTML and CSS.</p>
+    <p>Uzair Mujtaba, 2026. Built with plain HTML, CSS and a little JavaScript.</p>
   </footer>
+
+  <script>
+    // Sends the form without leaving the page
+    const form = document.getElementById("contact-form");
+    const statusText = document.getElementById("form-status");
+    const button = form.querySelector("button");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();            // Stop the normal page reload
+      button.disabled = true;
+      statusText.textContent = "Sending...";
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form),      // Everything the visitor typed
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message);
+        statusText.textContent = "Thanks! Your message was sent. I'll reply by email.";
+        form.reset();
+      } catch (error) {
+        // The text stays in the form, so nothing is lost
+        console.error(error);
+        statusText.textContent = "Sorry, that didn't send. Please try again, or message me on LinkedIn.";
+      }
+      button.disabled = false;
+    });
+  </script>
 
 </body>
 </html>
