@@ -33,6 +33,45 @@ const spy = new IntersectionObserver((entries) => {
 }, { rootMargin: "-45% 0px -54% 0px" });
 $$("main > section").forEach((section) => spy.observe(section));
 
+/* The menu is see-through on the blue first screen */
+const hero = $("#home");
+/* The boring pile: Each slip moves from its messy place to the tidy list */
+const pile = $("#pile");
+const slips = $$(".slips li");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canPin = () => !calm && innerHeight >= 600;
+
+function onScroll() {
+  document.documentElement.classList.toggle("at-top", hero.getBoundingClientRect().bottom > 70);
+  if (!pile.classList.contains("live")) return;
+  const box = pile.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, -box.top / (box.height - innerHeight)));
+  let done = 0;
+  slips.forEach((slip, i) => {
+    const t = Math.min(1, Math.max(0, (p - 0.05 - i * 0.11) / 0.25)); // One after another
+    slip.style.setProperty("--m", (1 - t) ** 2);
+    slip.classList.toggle("done", t === 1);
+    done += t === 1;
+  });
+  $("#count").textContent = done;
+}
+
+function setUp() {
+  pile.classList.toggle("live", canPin());
+  const small = innerWidth < 760;
+  slips.forEach((slip, i) => {
+    slip.style.setProperty("--x", slip.dataset.x * (small ? 0.3 : 0.6));
+    slip.style.setProperty("--y", (2.5 - i) * (small ? 42 : 54)); // Pull all slips into one heap
+    if (!canPin()) { slip.style.setProperty("--m", 0); $("#count").textContent = 6; }
+  });
+  onScroll();
+}
+slips.forEach((slip) => (slip.dataset.x = slip.style.getPropertyValue("--x")));
+let lastWidth = 0;
+addEventListener("resize", () => { if (innerWidth !== lastWidth) { lastWidth = innerWidth; setUp(); } });
+addEventListener("scroll", onScroll, { passive: true });
+setUp();
+
 /* 4. Project pictures open in a viewer */
 const viewer = $("#viewer");
 $$(".shot").forEach((link) => {
