@@ -266,6 +266,12 @@ textarea { resize: vertical; }
 @keyframes pop { from { opacity: 0; transform: scale(.85); } }
 @keyframes tick { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
 
+/* Footer */
+.foot { border-top: 1px solid #E5E7EB; background: white; font-size: 16px; color: var(--soft); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding-top: 18px; padding-bottom: 18px; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-underline-offset: 4px; }
+.foot a:hover { color: var(--blue-dark); }
+
 /* Picture viewer */
 dialog { width: min(960px, 100vw - 24px); max-width: none; padding: 16px; border: 0; border-radius: 20px; background: white; color: var(--text); }
 dialog[open] { animation: pop .3s var(--ease); }
