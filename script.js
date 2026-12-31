@@ -11,14 +11,16 @@ $$(".dots").forEach((box) => {
   }
 });
 
-/* 2. Cards fade in when you scroll to them */
+/* 2. Every section moves in when you scroll to it, and again when you come back */
+["#work .shots figure", ".path li", ".skills span", ".links li", ".form-card .field, .form-card .button.wide", ".log code"].forEach((group) => {
+  $$(group).forEach((el, i) => { el.classList.add("step"); el.style.setProperty("--n", i); });
+});
 const seen = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.add("in");
-    seen.unobserve(entry.target);
+    if (entry.intersectionRatio >= 0.12) entry.target.classList.add("in");
+    else if (!entry.isIntersecting) entry.target.classList.remove("in"); // Fully off the screen: Ready to play again
   });
-}, { threshold: 0.12 });
+}, { threshold: [0, 0.12] });
 $$(".reveal, .chart").forEach((el) => seen.observe(el));
 
 /* 3. The menu shows which section you are in */
@@ -40,37 +42,98 @@ const pile = $("#pile");
 const slips = $$(".slips li");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canPin = () => !calm && innerHeight >= 600;
+const slipStart = slips.map((slip) => ({ x: +slip.style.getPropertyValue("--x"), r: parseFloat(slip.style.getPropertyValue("--r")) }));
+let target = 0; // Where the scroll is, from 0 to 1
+let shown = 0; // Where the slips are. They glide to the target, so mouse wheel steps look smooth
+let waiting = false;
 
-function onScroll() {
-  document.documentElement.classList.toggle("at-top", hero.getBoundingClientRect().bottom > 70);
-  if (!pile.classList.contains("live")) return;
-  const box = pile.getBoundingClientRect();
-  const p = Math.min(1, Math.max(0, -box.top / (box.height - innerHeight)));
+function draw() {
+  waiting = false;
+  shown += (target - shown) * 0.22;
+  if (Math.abs(target - shown) < 0.001) shown = target;
+  const small = innerWidth < 760;
   let done = 0;
   slips.forEach((slip, i) => {
-    const t = Math.min(1, Math.max(0, (p - 0.05 - i * 0.11) / 0.25)); // One after another
-    slip.style.setProperty("--m", (1 - t) ** 2);
+    const t = Math.min(1, Math.max(0, (shown - 0.03 - i * 0.11) / 0.25)); // One after another
+    const m = (1 - t) ** 2;
+    slip.style.transform = `translate(${slipStart[i].x * (small ? 0.3 : 0.6) * m}px, ${(2.5 - i) * (small ? 42 : 54) * m}px) rotate(${slipStart[i].r * m}deg)`;
     slip.classList.toggle("done", t === 1);
     done += t === 1;
   });
   $("#count").textContent = done;
+  if (shown !== target) next();
+}
+function next() {
+  if (!waiting) { waiting = true; requestAnimationFrame(draw); } // At most once per frame
+}
+
+new IntersectionObserver(([entry]) => {
+  document.documentElement.classList.toggle("at-top", entry.isIntersecting);
+}, { rootMargin: "-70px 0px 0px 0px" }).observe(hero);
+
+function onScroll() {
+  if (!pile.classList.contains("live")) return;
+  const box = pile.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, -box.top / (box.height - innerHeight)));
+  if (p !== target) { target = p; next(); }
 }
 
 function setUp() {
-  pile.classList.toggle("live", canPin());
-  const small = innerWidth < 760;
-  slips.forEach((slip, i) => {
-    slip.style.setProperty("--x", slip.dataset.x * (small ? 0.3 : 0.6));
-    slip.style.setProperty("--y", (2.5 - i) * (small ? 42 : 54)); // Pull all slips into one heap
-    if (!canPin()) { slip.style.setProperty("--m", 0); $("#count").textContent = 6; }
-  });
-  onScroll();
+  const live = canPin();
+  pile.classList.toggle("live", live);
+  if (live) { onScroll(); next(); return; }
+  slips.forEach((slip) => (slip.style.transform = ""));
+  $("#count").textContent = slips.length;
 }
-slips.forEach((slip) => (slip.dataset.x = slip.style.getPropertyValue("--x")));
 let lastWidth = 0;
-addEventListener("resize", () => { if (innerWidth !== lastWidth) { lastWidth = innerWidth; setUp(); } });
+addEventListener("resize", () => { if (innerWidth !== lastWidth) { lastWidth = innerWidth; setUp(); placeTasks(); } });
 addEventListener("scroll", onScroll, { passive: true });
 setUp();
+
+/* The first screen: Tasks fly around me, go behind my back and come out done */
+const person = $(".person");
+const ICONS = ["mail", "camera", "chart", "chat", "file"];
+const ROUND = 9000; // One trip around me, in ms
+let flying = [];
+
+function placeTasks() {
+  flying.forEach((a) => a.cancel());
+  flying = [];
+  $$(".orbit").forEach((o) => (o.textContent = ""));
+  const wide = person.offsetWidth * (innerWidth < 760 ? 0.52 : 0.6);
+  const high = person.offsetWidth * 0.17;
+  ICONS.forEach((icon, i) => {
+    ["front", "back"].forEach((side) => {
+      const task = document.createElement("div");
+      task.className = "task";
+      const svg = (name) => `<svg class="icon" viewBox="0 0 24 24"><use href="#i-${name}"/></svg>`;
+      task.innerHTML = `<span>${svg(icon)}</span><span class="ok">${svg("check")}</span>`;
+      $(".orbit." + side).append(task);
+
+      // Two trips: On the first it is a task, on the second it is done
+      const path = [];
+      for (let k = 0; k <= 96; k++) {
+        const angle = Math.PI - (k / 24) * Math.PI; // Starts at the left edge and comes to the front
+        const near = Math.sin(angle); // 1 = in front of me, -1 = behind me
+        path.push({
+          transform: `translate(${Math.cos(angle) * wide}px, ${near * high}px) scale(${0.88 + near * 0.2})`,
+          opacity: (k % 48 < 24) === (side === "front") ? 1 : 0,
+        });
+      }
+      // It changes in the middle of the back, where my body hides it
+      const done = [0, 1, 0].map((opacity, n) => ({ opacity, offset: [0, 0.375, 0.875][n], easing: "steps(1, end)" })).concat({ opacity: 0, offset: 1 });
+      const time = { duration: ROUND * 2, iterations: Infinity, delay: -(i / ICONS.length + (i % 2)) * ROUND };
+      flying.push(task.animate(path, time), $(".ok", task).animate(done, time));
+    });
+  });
+  if (calm) flying.forEach((a) => a.pause());
+}
+placeTasks();
+// Rest when nobody is looking
+new IntersectionObserver(([entry]) => {
+  person.classList.toggle("rest", !entry.isIntersecting);
+  if (!calm) flying.forEach((a) => (entry.isIntersecting ? a.play() : a.pause()));
+}).observe(person);
 
 /* 4. Project pictures open in a viewer */
 const viewer = $("#viewer");
