@@ -34,7 +34,7 @@
   <link rel="apple-touch-icon" href="favicon.png?v=10">
   <meta name="theme-color" content="#150C08">
   <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <!-- Dark is the normal look. If you picked the light one before, it comes back before the page shows -->
   <script>try { if (localStorage.theme === "light") document.documentElement.dataset.theme = "light"; } catch {}</script>
   <!-- Animations only start if JavaScript works, so the page is never empty -->
@@ -81,12 +81,17 @@
     <section id="home" class="hero">
       <div class="wrap">
         <div class="hero-text">
-          <h1>I build AI tools that take repeated, boring work off your hands.</h1>
+          <h1>I build <mark>AI tools</mark> that take repeated, boring work off your hands.</h1>
           <p>I'm Uzair, a Computer Science student from Pakistan.</p>
           <div class="actions">
             <a class="button primary" href="https://cal.com/uzair-mujtaba/15-minute-intro-call" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg>Book a call</a>
             <a class="button ghost" href="#work">See my work<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
           </div>
+          <ul class="social">
+            <li><a href="https://www.linkedin.com/in/uzair-mujtaba-932771406" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+            <li><a href="https://github.com/zr-mujtaba" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+            <li><a href="cv.pdf" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg>CV</a></li>
+          </ul>
         </div>
         <div class="person">
           <svg class="shape" viewBox="0 0 200 200" aria-hidden="true"><path d="M150 32c31 20 42 66 25 100-17 33-62 54-97 43-35-10-60-53-52-89C34 50 117 11 150 32z"/></svg>
@@ -315,7 +320,7 @@
   </dialog>
 
   <!-- If this file does not load, show the whole page without animations -->
-  <script src="script.js?v=10" onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="script.js?v=11" onerror="document.documentElement.classList.remove('js')"></script>
 
   <!-- Counts visits without cookies -->
   <script data-goatcounter="https://uzair-mujtaba.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

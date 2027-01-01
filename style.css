@@ -176,6 +176,41 @@ nav a[aria-current] { background: var(--cocoa-light); color: var(--cocoa-dark); 
 .live .slips li { will-change: transform; }
 .live .pile-inner { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; padding: 68px 0 0; }
 
+/* The night sky behind the whole page, only in the dark look */
+@media screen {
+  [data-theme="dark"] body::before, [data-theme="dark"] body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+  [data-theme="dark"] body::before {
+    background:
+      radial-gradient(50vw 60vh at 88% 12%, rgb(150 86 44 / .2), transparent 70%),
+      radial-gradient(50vw 60vh at 5% 85%, rgb(120 62 34 / .18), transparent 70%);
+  }
+  [data-theme="dark"] body::after {
+    background-image:
+      radial-gradient(1.5px 1.5px at 40px 60px, white, transparent),
+      radial-gradient(1px 1px at 150px 210px, #F3D9BC, transparent),
+      radial-gradient(1px 1px at 260px 90px, white, transparent),
+      radial-gradient(2px 2px at 330px 300px, #F0C08A, transparent),
+      radial-gradient(1px 1px at 90px 340px, white, transparent),
+      radial-gradient(1px 1px at 210px 400px, #F3D9BC, transparent);
+    background-size: 390px 430px;
+    opacity: .55;
+    animation: twinkle 7s ease-in-out infinite;
+  }
+  [data-theme="dark"] .hero { background: none; }
+  [data-theme="dark"] .person::before { content: ""; position: absolute; inset: -6% -28% 0; background: radial-gradient(closest-side, rgb(198 123 62 / .85), rgb(150 86 44 / .35) 55%, transparent); }
+  /* My suit fades into the night instead of ending in a hard line */
+  [data-theme="dark"] .person > img { -webkit-mask-image: linear-gradient(black 82%, transparent); mask-image: linear-gradient(black 82%, transparent); }
+  [data-theme="dark"] .hero mark { color: #EFB377; }
+}
+@keyframes twinkle { 50% { opacity: .25; } }
+.hero mark { background: none; color: inherit; }
+
+/* Small links under the buttons */
+.social { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 24px 0 0; padding: 0; }
+.social a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid rgb(255 255 255 / .35); border-radius: 22px; background: rgb(255 255 255 / .08); color: white; font-size: 16px; font-weight: 600; text-decoration: none; transition: background .2s, border-color .2s, transform .2s var(--ease); }
+.social a:hover { background: rgb(255 255 255 / .2); border-color: white; transform: translateY(-2px); }
+.social .icon { width: 20px; height: 20px; }
+
 .at-top .top { background: transparent; backdrop-filter: none; border-color: transparent; }
 .at-top .top a { color: white; }
 .at-top .name img { outline: 2px solid white; border-radius: 7px; }
@@ -356,6 +391,8 @@ dialog p { margin: 12px 0 0; font-size: 16px; }
   .hero h1 { margin-bottom: 0; }
   .hero p { font-size: 18px; margin: 14px 0 0; }
   .actions { margin-top: 20px; gap: 10px; }
+  .social { margin-top: 14px; gap: 8px; }
+  .social a { padding: 0 13px; }
   .actions .button { flex: 1 1 0; padding: 0 10px; white-space: nowrap; font-size: 17px; gap: 8px; }
   .person { width: min(84%, 330px); margin-top: 14px; }
   .task { left: -27px; top: -27px; width: 54px; height: 54px; border-radius: 15px; }
@@ -394,6 +431,7 @@ dialog p { margin: 12px 0 0; font-size: 16px; }
   .hero p { font-size: 17px; margin-top: 12px; }
   .hero-text { padding: 0 0 20px; }
   .actions { margin-top: 16px; }
+  .social { margin-top: 12px; }
   .actions .button { flex: none; padding: 0 16px; }
   .person { width: 210px; margin-top: 0; }
 }
