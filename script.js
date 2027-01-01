@@ -35,7 +35,7 @@ const spy = new IntersectionObserver((entries) => {
 }, { rootMargin: "-45% 0px -54% 0px" });
 $$("main > section").forEach((section) => spy.observe(section));
 
-/* The menu is see-through on the blue first screen */
+/* The menu is see-through on the brown first screen */
 const hero = $("#home");
 /* The boring pile: Each slip moves from its messy place to the tidy list */
 const pile = $("#pile");
@@ -229,3 +229,18 @@ $("#again").addEventListener("click", () => {
   form.hidden = false;
   boxes[0].focus();
 });
+
+/* 6. The light and dark switch */
+const root = document.documentElement;
+const themeButton = $(".theme");
+function showTheme() {
+  const dark = root.dataset.theme === "dark";
+  themeButton.setAttribute("aria-label", dark ? "Use the light look" : "Use the dark look");
+  $('meta[name="theme-color"]').content = dark ? "#150C08" : "#7B4526"; // The color of the phone's top bar
+}
+themeButton.addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.theme = root.dataset.theme; } catch {} // Some private windows block saving
+  showTheme();
+});
+showTheme();
