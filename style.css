@@ -96,6 +96,8 @@ section { padding-top: 72px; padding-bottom: 72px; }
 
 .icon { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
+::selection { background: #7B4526; color: white; }
+
 /* Buttons: Every link you can act on looks like one */
 .button {
   display: inline-flex;
@@ -345,6 +347,8 @@ figcaption { font-size: 16px; color: var(--soft); margin-top: 10px; }
 .links { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; }
 .links a { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 1px solid var(--edge); border-radius: 16px; background: var(--panel); color: var(--soft); font-size: 16px; line-height: 1.4; text-decoration: none; transition: transform .25s var(--ease), border-color .2s; }
 .links a:hover { border-color: var(--accent); transform: translateX(4px); }
+.links .go { transition: transform .25s var(--ease), color .2s; }
+.links a:hover .go { color: var(--accent); transform: translate(3px, -3px); }
 .links a:active { transform: scale(.98); }
 .links strong { display: block; font-size: 18px; color: var(--text); }
 .badge { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 12px; background: var(--cocoa-light); color: var(--cocoa-dark); }
@@ -383,6 +387,16 @@ textarea { resize: vertical; }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding-top: 18px; padding-bottom: 18px; }
 .foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-underline-offset: 4px; }
 .foot a:hover { color: var(--cocoa-dark); }
+
+/* Back to top: The ring fills up while you read. Only where it has its own space next to the page */
+.to-top { display: none; }
+@media (min-width: 1240px) {
+  .js .to-top { position: fixed; right: 20px; bottom: 20px; z-index: 9; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--solid); color: var(--text); transition: opacity .3s, visibility .3s, transform .3s var(--ease); }
+  .js .to-top:hover { transform: translateY(-4px); }
+  .js.at-top .to-top { opacity: 0; visibility: hidden; transform: translateY(12px); }
+}
+.to-top .ring { position: absolute; inset: 0; transform: rotate(-90deg); fill: none; stroke: var(--line); stroke-width: 3; }
+.to-top .ring circle + circle { stroke: var(--accent); stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--read, 0) * 100); }
 
 /* Picture viewer */
 dialog { width: min(960px, 100vw - 24px); max-width: none; padding: 16px; border: 0; border-radius: 20px; background: var(--solid); color: var(--text); }
@@ -464,7 +478,7 @@ dialog p { margin: 12px 0 0; font-size: 16px; }
   .live .slips li { transform: none !important; }
   .orbit { display: none; }
   .card, .slips li { break-inside: avoid; }
-  .form-card, .count { display: none; }
+  .form-card, .count, .to-top, .theme { display: none !important; }
 }
 
 /* For people who turned off animations on their device */

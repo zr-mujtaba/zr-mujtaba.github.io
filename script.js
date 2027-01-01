@@ -244,3 +244,12 @@ themeButton.addEventListener("click", () => {
   showTheme();
 });
 showTheme();
+
+/* 7. The ring around the back-to-top button shows how much you have read */
+const toTop = $(".to-top");
+function showRead() {
+  const all = root.scrollHeight - innerHeight;
+  toTop.style.setProperty("--read", all > 0 ? Math.min(1, scrollY / all).toFixed(3) : 0);
+}
+addEventListener("scroll", showRead, { passive: true });
+showRead();
